@@ -1,0 +1,27 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <!-- Kiss Land — palette ported from TJ Ritz's Borderlands Save Editor. -->
+    <SolidColorBrush x:Key="TjBackground" Color="#081F14" />
+    <SolidColorBrush x:Key="TjSurface" Color="#0A291A" />
+    <SolidColorBrush x:Key="TjSurfaceMuted" Color="#0C3120" />
+    <SolidColorBrush x:Key="TjText" Color="#34CC84" />
+    <SolidColorBrush x:Key="TjTextMuted" Color="#8B9490" />
+    <SolidColorBrush x:Key="TjDisabledText" Color="#515A56" />
+    <SolidColorBrush x:Key="TjAccent" Color="#34CC84" />
+    <SolidColorBrush x:Key="TjAccentText" Color="#111111" />
+    <SolidColorBrush x:Key="TjAccentDark" Color="#1E6B48" />
+    <SolidColorBrush x:Key="TjWarning" Color="#FFB300" />
+    <SolidColorBrush x:Key="TjBorder" Color="#363F3C" />
+    <SolidColorBrush x:Key="TjSelection" Color="#34CC84" />
+    <SolidColorBrush x:Key="TjSelectionText" Color="#111111" />
+    <SolidColorBrush x:Key="TjButtonBackground" Color="#11412A" />
+    <SolidColorBrush x:Key="TjButtonHover" Color="#155235" />
+    <SolidColorBrush x:Key="TjControlBackground" Color="#092316" />
+    <SolidColorBrush x:Key="TjBackgroundImage" Color="#081F14" />
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#34CC84" />
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#111111" />
+    <FontFamily x:Key="TjTitleFont">pack://application:,,,/Themes/Weeknd/Fonts/#Kiss Land (FONT) by QMM</FontFamily>
+    <FontWeight x:Key="TjTitleFontWeight">Normal</FontWeight>
+    <sys:Double x:Key="TjTitleFontSize">52</sys:Double>
+</ResourceDictionary>

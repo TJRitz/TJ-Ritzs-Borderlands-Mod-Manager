@@ -1,0 +1,118 @@
+<UserControl x:Class="TJModManager.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer Margin="12" VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="760" HorizontalAlignment="Left">
+            <TextBlock Text="Settings" Style="{StaticResource TjPageTitle}" />
+
+            <!-- Appearance -->
+            <Border Style="{StaticResource TjCard}" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="Appearance" Style="{StaticResource TjCardHeading}" />
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="180" />
+                            <ColumnDefinition Width="260" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Theme" VerticalAlignment="Center" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding Themes}" SelectedItem="{Binding SelectedTheme}"
+                                  DisplayMemberPath="DisplayName" />
+                        <TextBlock Grid.Row="1" Text="Text size" VerticalAlignment="Center" Margin="0,10,0,0" />
+                        <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding TextSizes}"
+                                  SelectedItem="{Binding TextSize}" Margin="0,10,0,0" />
+                        <TextBlock Grid.Row="2" Text="Navigation" VerticalAlignment="Center" Margin="0,10,0,0" />
+                        <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding NavigationStyles}"
+                                  SelectedItem="{Binding NavigationStyle}" Margin="0,10,0,0" />
+                        <TextBlock Grid.Row="3" Text="Start maximized" VerticalAlignment="Center" Margin="0,10,0,0" />
+                        <CheckBox Grid.Row="3" Grid.Column="1" IsChecked="{Binding AutoMaximize}" Margin="0,10,0,0" />
+                    </Grid>
+
+                    <!-- Custom theme editor -->
+                    <StackPanel Visibility="{Binding IsCustomTheme, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="Custom colors" FontWeight="SemiBold" Margin="0,16,0,0" />
+                        <TextBlock Style="{StaticResource TjMutedText}" TextWrapping="Wrap" Margin="0,2,0,8"
+                                   Text="Type hex colors like #E87722. Changes apply as you type; the warning color stays fixed so warnings always read clearly." />
+                        <ItemsControl ItemsSource="{Binding CustomColors}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,3">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="180" />
+                                            <ColumnDefinition Width="120" />
+                                            <ColumnDefinition Width="36" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding DisplayName}" VerticalAlignment="Center" />
+                                        <TextBox Grid.Column="1" Text="{Binding Hex, UpdateSourceTrigger=PropertyChanged}" />
+                                        <Border Grid.Column="2" Width="24" Height="24" Margin="8,0,0,0" CornerRadius="4"
+                                                Background="{Binding Swatch}"
+                                                BorderBrush="{DynamicResource TjBorder}" BorderThickness="1" />
+                                        <TextBlock Grid.Column="3" Text="Not a valid hex color" VerticalAlignment="Center" Margin="8,0,0,0"
+                                                   Style="{StaticResource TjWarningText}"
+                                                   Visibility="{Binding IsValid, Converter={StaticResource InverseBoolToVisibility}}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Grid Margin="0,12,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="180" />
+                                <ColumnDefinition Width="260" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Title font" VerticalAlignment="Center" />
+                            <TextBox Grid.Column="1" Text="{Binding CustomTitleFont, UpdateSourceTrigger=LostFocus}" />
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Game folders -->
+            <Border Style="{StaticResource TjCard}" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="Game folders" Style="{StaticResource TjCardHeading}" />
+                    <TextBlock Style="{StaticResource TjMutedText}" TextWrapping="Wrap" Margin="0,2,0,8"
+                               Text="Games are found automatically through Steam and Epic. Set a folder by hand only when detection misses one." />
+                    <ItemsControl ItemsSource="{Binding PathRows}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="180" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding DisplayName}" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="{Binding PathText}" Style="{StaticResource TjMutedText}"
+                                               TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                    <Button Grid.Column="2" Content="Browse…" Command="{Binding BrowseCommand}" Margin="0,0,8,0" />
+                                    <Button Grid.Column="3" Content="Auto-detect" Command="{Binding ClearCommand}"
+                                            Visibility="{Binding HasManualPath, Converter={StaticResource BoolToVisibility}}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Updates -->
+            <Border Style="{StaticResource TjCard}" Margin="0,12,0,12">
+                <StackPanel>
+                    <TextBlock Text="Updates" Style="{StaticResource TjCardHeading}" />
+                    <CheckBox Content="Check for mod updates when the app starts"
+                              IsChecked="{Binding CheckForUpdatesOnLaunch}" Margin="0,10,0,0" />
+                    <CheckBox Content="Check for app updates when the app starts"
+                              IsChecked="{Binding CheckForAppUpdates}" Margin="0,8,0,0" />
+                    <TextBlock Style="{StaticResource TjMutedText}" TextWrapping="Wrap" Margin="0,10,0,0"
+                               Text="Mod updates never install themselves — the manager tells you what's new and waits for your click. Replaced files are always backed up first." />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

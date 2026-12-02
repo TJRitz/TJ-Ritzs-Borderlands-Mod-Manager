@@ -1,0 +1,27 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <!-- Light — palette ported from TJ Ritz's Borderlands Save Editor. -->
+    <SolidColorBrush x:Key="TjBackground" Color="#F5F5F5" />
+    <SolidColorBrush x:Key="TjSurface" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="TjSurfaceMuted" Color="#EEEEEE" />
+    <SolidColorBrush x:Key="TjText" Color="#1A1A1A" />
+    <SolidColorBrush x:Key="TjTextMuted" Color="#555555" />
+    <SolidColorBrush x:Key="TjDisabledText" Color="#999999" />
+    <SolidColorBrush x:Key="TjAccent" Color="#E87722" />
+    <SolidColorBrush x:Key="TjAccentText" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="TjAccentDark" Color="#B85C14" />
+    <SolidColorBrush x:Key="TjWarning" Color="#A65E00" />
+    <SolidColorBrush x:Key="TjBorder" Color="#CCCCCC" />
+    <SolidColorBrush x:Key="TjSelection" Color="#E87722" />
+    <SolidColorBrush x:Key="TjSelectionText" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="TjButtonBackground" Color="#E0E0E0" />
+    <SolidColorBrush x:Key="TjButtonHover" Color="#D0D0D0" />
+    <SolidColorBrush x:Key="TjControlBackground" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="TjBackgroundImage" Color="#F5F5F5" />
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#E87722" />
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#FFFFFF" />
+    <FontFamily x:Key="TjTitleFont">Segoe UI</FontFamily>
+    <FontWeight x:Key="TjTitleFontWeight">Bold</FontWeight>
+    <sys:Double x:Key="TjTitleFontSize">28</sys:Double>
+</ResourceDictionary>

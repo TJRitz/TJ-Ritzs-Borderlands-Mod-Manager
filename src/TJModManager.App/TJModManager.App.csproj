@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>TJModManager.App</RootNamespace>
+    <AssemblyName>TJ Ritzs Borderlands Mod Manager</AssemblyName>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+
+    <!-- Single-file, self-contained publish (win-x64) -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <DebugType>embedded</DebugType>
+
+    <Version>0.1.0</Version>
+    <FileVersion>0.1.0.0</FileVersion>
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <Product>TJ's Borderlands Mod Manager</Product>
+    <Company>TJ Ritz</Company>
+    <Copyright>Copyright © TJ Ritz</Copyright>
+    <Description>Detect your Borderlands installs, install and update SDK mods from the official catalogs — one click, no browser.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TJModManager.Core\TJModManager.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Themes\Weeknd\Fonts\**\*" />
+  </ItemGroup>
+
+</Project>
